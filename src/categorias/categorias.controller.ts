@@ -21,6 +21,7 @@ import { Rol } from '../common/enums/rol.enum';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { CategoriasService } from './categorias.service';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
+import { UpdateEstadoCategoriaDto } from './dto/update-estado-categoria.dto';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
 
 @ApiTags('Categorías')
@@ -66,6 +67,28 @@ export class CategoriasController {
     @Body() updateCategoriaDto: UpdateCategoriaDto,
   ) {
     return this.categoriasService.update(id, updateCategoriaDto);
+  }
+
+  @Patch(':id/estado')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Rol.ADMIN)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Actualizar el estado de una categoría (Solo ADMIN)',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Categoría actualizada correctamente',
+  })
+  @ApiResponse({ status: 400, description: 'Datos inválidos' })
+  @ApiResponse({ status: 401, description: 'No autenticado' })
+  @ApiResponse({ status: 403, description: 'Sin permisos de administrador' })
+  @ApiResponse({ status: 404, description: 'Categoría no encontrada' })
+  updateEstado(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateEstadoCategoriaDto: UpdateEstadoCategoriaDto,
+  ) {
+    return this.categoriasService.updateEstado(id, updateEstadoCategoriaDto);
   }
 
   @Delete(':id')

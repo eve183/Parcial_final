@@ -6,6 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
+import { UpdateEstadoCategoriaDto } from './dto/update-estado-categoria.dto';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
 import { Categoria } from './entities/categoria.entity';
 
@@ -69,6 +70,15 @@ export class CategoriasService {
       updateCategoriaDto,
     );
     return this.categoriaRepository.save(updated);
+  }
+
+  async updateEstado(
+    id: number,
+    updateEstadoCategoriaDto: UpdateEstadoCategoriaDto,
+  ): Promise<Categoria> {
+    const categoria = await this.findOne(id);
+    categoria.activo = updateEstadoCategoriaDto.activo;
+    return this.categoriaRepository.save(categoria);
   }
 
   async remove(id: number): Promise<{ message: string }> {
